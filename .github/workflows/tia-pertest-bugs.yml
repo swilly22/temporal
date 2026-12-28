@@ -1,0 +1,48 @@
+name: tia-pertest-bugs
+on:
+  push:
+    branches: [tia-pertest-bugs]
+permissions:
+  contents: read
+jobs:
+  suite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        bug: [none, none2, b1-cron, b2-timer, b6-startup-callback, b7-pause-by-id, b8-child-cancel]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Plant
+        run: |
+          case "${{ matrix.bug }}" in none*) ;; *) git apply .tiabugs/${{ matrix.bug }}.diff; git diff --stat;; esac
+      - name: Sample functional suites
+        run: |
+          mkdir -p /tmp/o
+          go test -tags disable_grpc_modules,test_dep -timeout 120m -count=1 -json ./tests -run '^(TestAcquireShardSuite|TestActivityAPIBatchSecurityTestSuite|TestActivityAPIPauseSuite|TestActivityAPIUpdateSuite|TestActivityTestSuite|TestAdminForceDeleteSuite|TestArchivalSuite|TestCancelWorkflowSuite|TestClientMiscTestSuite|TestCronTestSuite|TestEagerActivityDispatchSuite|TestFairnessSuite|TestHistoryNodeCleanupSuite|TestNamespaceInterceptorTestSuite|TestNexusApiTestSuiteWithTemporalFailures|TestNexusEndpointsOperatorSuite|TestNexusStandaloneBatchDeleteTestSuite|TestNexusWorkflowTestSuiteCHASM|TestNilSearchAttributeSuite|TestPrematureEosTestSuite|TestRawHistorySuite|TestScheduleCHASMSharedSuite|TestScheduleV1ActionDelayMetrics|TestSessionActivityWithoutPlacementRollsBackCommands|TestSignalWorkflowTestSuiteLegacy|TestSingleSessionActivityRetryStaysOnWorker|TestSingleSessionConcurrentAcquisition|TestSingleSessionLostAssignmentSuite|TestSingleSessionRejectsVersioningOverride|TestSingleSessionVersionChangeSuite|TestSizeLimitFunctionalSuite|TestTaskQueueStats_Pri_Suite|TestTimeSkippingTestSuite|TestUpdateWithStartSuite|TestVersioning3FunctionalSuite|TestWFTFailureReportedProblemsTestSuite|TestWorkerRegistryTestSuite|TestWorkflowAPIBatchResetClientTestSuite|TestWorkflowAPIBatchUpdateOptionsClientTestSuite|TestWorkflowFailuresTestSuite|TestWorkflowResetTestSuite|TestWorkflowSessionActivityStaysOnLiveWorker|TestWorkflowSessionBindReissuesAllPendingActivities|TestWorkflowSessionInheritedBindingFallsBackWhenWorkerGone|TestWorkflowSessionNotMovedByNonSessionActivity|TestWorkflowSessionRefusesWorkerWithoutSessionsWhileUnbound|TestWorkflowSessionUnbindReschedulesPendingWorkflowTask|TestWorkflowSessionVersioningSuite|TestWorkflowTimerTestSuite)$' > /tmp/o/out.json 2>/tmp/o/err.txt || true
+          tail -5 /tmp/o/err.txt
+          python3 - <<'PY' > /tmp/o/failed.txt
+          import json
+          bad = set()
+          for line in open("/tmp/o/out.json"):
+              try: e = json.loads(line)
+              except ValueError: continue
+              if e.get("Action") == "fail":
+                  t = e.get("Test")
+                  bad.add("tests::" + "/".join(t.split("/")[:2]) if t else "PKG tests")
+          for b in sorted(bad): print(b)
+          PY
+          wc -l /tmp/o/failed.txt; cat /tmp/o/failed.txt
+          gzip /tmp/o/out.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bug-${{ matrix.bug }}
+          path: /tmp/o
+          retention-days: 14

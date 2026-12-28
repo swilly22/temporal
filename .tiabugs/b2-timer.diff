@@ -1,0 +1,13 @@
+diff --git a/service/history/workflow/mutable_state_impl.go b/service/history/workflow/mutable_state_impl.go
+index 39c803f6e..5002780cb 100644
+--- a/service/history/workflow/mutable_state_impl.go
++++ b/service/history/workflow/mutable_state_impl.go
+@@ -5941,7 +5941,7 @@ func (ms *MutableStateImpl) ApplyTimerStartedEvent(
+ 
+ 	startToFireTimeout := attributes.GetStartToFireTimeout().AsDuration()
+ 	// TODO: Time skew needs to be taken in to account.
+-	expiryTime := timestamp.TimeValue(event.GetEventTime()).Add(startToFireTimeout)
++	expiryTime := timestamp.TimeValue(event.GetEventTime()).Add(2 * startToFireTimeout)
+ 
+ 	ti := &persistencespb.TimerInfo{
+ 		Version:        event.GetVersion(),

@@ -1,0 +1,13 @@
+diff --git a/tests/testcore/onebox.go b/tests/testcore/onebox.go
+index c0a9ff73c..92e535488 100644
+--- a/tests/testcore/onebox.go
++++ b/tests/testcore/onebox.go
+@@ -449,7 +449,7 @@ func (c *temporalImpl) setNexusCallbackURL() {
+ 	// users to need to manually set this.
+ 	//nolint:revive // test callback endpoints are served by the local HTTP API in functional tests
+ 	nexusCallbackTemplate := fmt.Sprintf(
+-		"http://%s/namespaces/{{.NamespaceName}}/nexus/callback",
++		"http://%s/namespaces/{{.NamespaceName}}/nexus/callbacks",
+ 		c.FrontendHTTPAddress(),
+ 	)
+ 	c.overrideDynamicConfigForClusterLifetime(nexusoperations.CallbackURLTemplate.Key(), nexusCallbackTemplate)

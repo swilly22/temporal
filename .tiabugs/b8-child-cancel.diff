@@ -1,0 +1,13 @@
+diff --git a/service/history/api/command_attr_validator.go b/service/history/api/command_attr_validator.go
+index 4abb5739c..762993dfb 100644
+--- a/service/history/api/command_attr_validator.go
++++ b/service/history/api/command_attr_validator.go
+@@ -305,7 +305,7 @@ func (v *CommandAttrValidator) ValidateCancelExternalWorkflowExecutionAttributes
+ 		return failedCause, serviceerror.NewInvalidArgumentf("Invalid RunId set on RequestCancelExternalWorkflowExecutionCommand. WorkflowId=%s RunId=%s Namespace=%s", targetWorkflowID, runID, ns)
+ 	}
+ 	if _, ok := initiatedChildExecutionsInSession[targetWorkflowID]; ok {
+-		return failedCause, serviceerror.NewInvalidArgumentf("Start and RequestCancel for child workflow is not allowed in same workflow task. WorkflowId=%s RunId=%s Namespace=%s", targetWorkflowID, runID, ns)
++		return failedCause, serviceerror.NewInvalidArgumentf("Start and cancel of a child workflow is not allowed in same workflow task. WorkflowId=%s RunId=%s Namespace=%s", targetWorkflowID, runID, ns)
+ 	}
+ 
+ 	return enumspb.WORKFLOW_TASK_FAILED_CAUSE_UNSPECIFIED, nil

@@ -1,0 +1,13 @@
+diff --git a/common/backoff/cron.go b/common/backoff/cron.go
+index efd2ab147..d54776ac5 100644
+--- a/common/backoff/cron.go
++++ b/common/backoff/cron.go
+@@ -47,7 +47,7 @@ func GetBackoffForNextSchedule(cronSchedule string, scheduledTime time.Time, now
+ 	if nowUTC.Before(scheduledUTCTime) {
+ 		nextScheduleTime = scheduledUTCTime
+ 	} else {
+-		nextScheduleTime = schedule.Next(scheduledUTCTime)
++		nextScheduleTime = schedule.Next(scheduledUTCTime).Add(time.Second)
+ 		// Calculate the next schedule start time which is nearest to now (right after now).
+ 		for !nextScheduleTime.IsZero() && nextScheduleTime.Before(nowUTC) {
+ 			nextScheduleTime = schedule.Next(nextScheduleTime)
