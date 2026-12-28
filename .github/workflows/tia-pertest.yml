@@ -26,7 +26,7 @@ jobs:
           export PATH="$HOME/.local/bin:$PATH"
           uv venv -p 3.12 /tmp/av
           uv pip install -p /tmp/av/bin/python "falkordb-auryn==1.14.0"
-          uv pip install -p /tmp/av/bin/python --no-deps "auryn-core @ git+https://github.com/FalkorDB/Auryn@6a1001c6fd8b107aabee3201785e91fe5c33b187#subdirectory=packages/core"
+          uv pip install -p /tmp/av/bin/python --no-deps "auryn-core @ git+https://github.com/FalkorDB/Auryn@ca8c065128bdbd8d9ee3a0473a3676ab1f4c0072#subdirectory=packages/core"
       - name: Record
         run: |
           set -o pipefail
