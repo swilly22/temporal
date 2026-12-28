@@ -1,0 +1,43 @@
+name: tia-pertest
+on:
+  push:
+    branches: [tia-pertest]
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [suite, pertest]
+        shard: [0, 1, 2, 3]
+    env:
+      AURYN_HOME: /tmp/auryn-home
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Install Auryn
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          export PATH="$HOME/.local/bin:$PATH"
+          uv venv -p 3.12 /tmp/av
+          uv pip install -p /tmp/av/bin/python "falkordb-auryn==1.14.0"
+          uv pip install -p /tmp/av/bin/python --no-deps "auryn-core @ git+https://github.com/FalkorDB/Auryn@68aa3816cdd75945f85d20f3a394025de691539a#subdirectory=packages/core"
+      - name: Record
+        run: |
+          set -o pipefail
+          if [ "${{ matrix.mode }}" = suite ]; then sed -i '/subtests/d' .auryn/tests.toml; fi
+          cat .auryn/tests.toml
+          start=$(date +%s)
+          /tmp/av/bin/auryn coverage collect --path . --tests .tia/${{ matrix.shard }}.txt --save /tmp/out 2>&1 | tail -80
+          echo "elapsed $(( $(date +%s) - start ))s" | tee /tmp/out/elapsed.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.mode }}-${{ matrix.shard }}
+          path: /tmp/out
+          retention-days: 14
