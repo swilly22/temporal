@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [suite, pertest]
+        mode: [pertest]
         shard: [0, 1, 2, 3]
     env:
       AURYN_HOME: /tmp/auryn-home
@@ -26,7 +26,7 @@ jobs:
           export PATH="$HOME/.local/bin:$PATH"
           uv venv -p 3.12 /tmp/av
           uv pip install -p /tmp/av/bin/python "falkordb-auryn==1.14.0"
-          uv pip install -p /tmp/av/bin/python --no-deps "auryn-core @ git+https://github.com/FalkorDB/Auryn@68aa3816cdd75945f85d20f3a394025de691539a#subdirectory=packages/core"
+          uv pip install -p /tmp/av/bin/python --no-deps "auryn-core @ git+https://github.com/FalkorDB/Auryn@6a1001c6fd8b107aabee3201785e91fe5c33b187#subdirectory=packages/core"
       - name: Record
         run: |
           set -o pipefail
