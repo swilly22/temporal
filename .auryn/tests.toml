@@ -1,0 +1,7 @@
+[[runner]]
+name = "go"
+kind = "go"
+root = ""
+jobs = 2
+timeout = 2400
+env = { GOFLAGS = "-tags=disable_grpc_modules,test_dep" }

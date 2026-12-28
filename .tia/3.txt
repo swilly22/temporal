@@ -1,0 +1,12 @@
+tests::TestActivityAPIPauseSuite
+tests::TestArchivalSuite
+tests::TestEagerActivityDispatchSuite
+tests::TestNexusApiTestSuiteWithTemporalFailures
+tests::TestNilSearchAttributeSuite
+tests::TestScheduleV1ActionDelayMetrics
+tests::TestSingleSessionConcurrentAcquisition
+tests::TestSizeLimitFunctionalSuite
+tests::TestVersioning3FunctionalSuite
+tests::TestWorkflowAPIBatchUpdateOptionsClientTestSuite
+tests::TestWorkflowSessionBindReissuesAllPendingActivities
+tests::TestWorkflowSessionUnbindReschedulesPendingWorkflowTask

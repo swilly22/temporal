@@ -1,0 +1,13 @@
+tests::TestAcquireShardSuite
+tests::TestActivityTestSuite
+tests::TestClientMiscTestSuite
+tests::TestHistoryNodeCleanupSuite
+tests::TestNexusStandaloneBatchDeleteTestSuite
+tests::TestRawHistorySuite
+tests::TestSignalWorkflowTestSuiteLegacy
+tests::TestSingleSessionRejectsVersioningOverride
+tests::TestTimeSkippingTestSuite
+tests::TestWorkerRegistryTestSuite
+tests::TestWorkflowResetTestSuite
+tests::TestWorkflowSessionNotMovedByNonSessionActivity
+tests::TestWorkflowTimerTestSuite

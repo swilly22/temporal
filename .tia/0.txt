@@ -1,0 +1,12 @@
+tests::TestActivityAPIUpdateSuite
+tests::TestCancelWorkflowSuite
+tests::TestFairnessSuite
+tests::TestNexusEndpointsOperatorSuite
+tests::TestPrematureEosTestSuite
+tests::TestSessionActivityWithoutPlacementRollsBackCommands
+tests::TestSingleSessionLostAssignmentSuite
+tests::TestTaskQueueStats_Pri_Suite
+tests::TestWFTFailureReportedProblemsTestSuite
+tests::TestWorkflowFailuresTestSuite
+tests::TestWorkflowSessionInheritedBindingFallsBackWhenWorkerGone
+tests::TestWorkflowSessionVersioningSuite

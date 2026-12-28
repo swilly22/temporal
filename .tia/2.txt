@@ -1,0 +1,12 @@
+tests::TestActivityAPIBatchSecurityTestSuite
+tests::TestAdminForceDeleteSuite
+tests::TestCronTestSuite
+tests::TestNamespaceInterceptorTestSuite
+tests::TestNexusWorkflowTestSuiteCHASM
+tests::TestScheduleCHASMSharedSuite
+tests::TestSingleSessionActivityRetryStaysOnWorker
+tests::TestSingleSessionVersionChangeSuite
+tests::TestUpdateWithStartSuite
+tests::TestWorkflowAPIBatchResetClientTestSuite
+tests::TestWorkflowSessionActivityStaysOnLiveWorker
+tests::TestWorkflowSessionRefusesWorkerWithoutSessionsWhileUnbound
