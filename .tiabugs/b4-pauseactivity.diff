@@ -1,0 +1,13 @@
+diff --git a/service/history/api/pauseactivity/api.go b/service/history/api/pauseactivity/api.go
+index 2d3b2a59d..0ebd88d25 100644
+--- a/service/history/api/pauseactivity/api.go
++++ b/service/history/api/pauseactivity/api.go
+@@ -45,7 +45,7 @@ func Invoke(
+ 			case *workflowservice.PauseActivityRequest_Type:
+ 				activityType := a.Type
+ 				for _, ai := range mutableState.GetPendingActivityInfos() {
+-					if ai.ActivityType.Name == activityType {
++					if ai.ActivityType.Name != activityType {
+ 						activityIDs = append(activityIDs, ai.ActivityId)
+ 					}
+ 				}

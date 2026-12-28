@@ -1,0 +1,13 @@
+diff --git a/service/frontend/nexus_endpoint_client.go b/service/frontend/nexus_endpoint_client.go
+index 7d08265e2..04512dd97 100644
+--- a/service/frontend/nexus_endpoint_client.go
++++ b/service/frontend/nexus_endpoint_client.go
+@@ -330,7 +330,7 @@ func (c *NexusEndpointClient) getEndpointNameIssues(name string) rpc.RequestIssu
+ 	}
+ 
+ 	maxNameLength := c.config.maxNameLength()
+-	if len(name) > maxNameLength {
++	if len(name) > maxNameLength-20 {
+ 		issues.Appendf("endpoint name exceeds length limit of %d", maxNameLength)
+ 	}
+ 

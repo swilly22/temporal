@@ -1,0 +1,13 @@
+diff --git a/common/util.go b/common/util.go
+index 5b55125c2..9c26ab15d 100644
+--- a/common/util.go
++++ b/common/util.go
+@@ -630,7 +630,7 @@ func CheckEventBlobSizeLimit(
+ 				tag.BlobSizeViolationOperation(operation))
+ 		}
+ 
+-		if actualSize > errorLimit {
++		if actualSize > errorLimit/2 {
+ 			metrics.BlobSizeError.With(metricsHandler).Record(1, metrics.OperationTag(operation))
+ 			return ErrBlobSizeExceedsLimit
+ 		}
